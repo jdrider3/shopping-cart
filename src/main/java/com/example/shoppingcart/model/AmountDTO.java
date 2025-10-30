@@ -5,17 +5,19 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
+
 @Data
 @Builder(toBuilder = true)
 @AllArgsConstructor
 @NoArgsConstructor
 public class AmountDTO {
 
-    private Float subtotal;
-    private Float taxAmount;
-    private Float totalCost;
+    private BigDecimal subtotal;
+    private BigDecimal taxAmount;
+    private BigDecimal totalCost;
 
-    Float getTotalCost() {
-        return subtotal + taxAmount;
+    public BigDecimal getTotalCost() {
+        return subtotal.add(taxAmount);
     }
 }

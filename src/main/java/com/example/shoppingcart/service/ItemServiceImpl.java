@@ -18,6 +18,6 @@ public class ItemServiceImpl implements ItemService {
     public ItemDTO getItemByName(String name) {
         return itemRepository.findByName(name)
                 .map(itemMapper::toDTO)
-                .orElseThrow(() -> new ItemNotFoundException(String.format("Item %s not found", name)));
+                .orElseThrow(() -> new ItemNotFoundException(String.format("Item '%s' not found", name)));
     }
 }

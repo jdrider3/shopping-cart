@@ -8,6 +8,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.Optional;
 
 import static com.example.shoppingcart.util.CalculationUtility.calculateNewSubtotal;
@@ -18,11 +19,11 @@ import static com.example.shoppingcart.util.CalculationUtility.calculateTaxesAmo
 public class ShoppingCartService {
 
     private final ItemService itemService;
-    private final Float taxValue;
+    private final BigDecimal taxValue;
 
     public ShoppingCartService(@Value("${shopping-cart.tax}") String taxValue, ItemService itemService) {
         this.itemService = itemService;
-        this.taxValue = Float.parseFloat(taxValue);
+        this.taxValue = new BigDecimal(taxValue);
     }
 
     public ShoppingCartDTO addItemToShoppingCart(ShoppingCartDTO shoppingCart, String itemName) {
@@ -47,9 +48,9 @@ public class ShoppingCartService {
     }
 
     private void updateAmount(ShoppingCartDTO shoppingCartDTO, ItemDTO itemDTO) {
-        Float currentSubTotal = Optional.ofNullable(shoppingCartDTO.getAmountDTO())
-                .map(AmountDTO::getSubtotal).orElse(Float.parseFloat("0.00"));
-        Float newSubtotal = calculateNewSubtotal(currentSubTotal, itemDTO);
+        BigDecimal currentSubTotal = Optional.ofNullable(shoppingCartDTO.getAmountDTO())
+                .map(AmountDTO::getSubtotal).orElse(BigDecimal.ZERO);
+        BigDecimal newSubtotal = calculateNewSubtotal(currentSubTotal, itemDTO);
         shoppingCartDTO.setAmountDTO(AmountDTO.builder()
                         .subtotal(newSubtotal).taxAmount(calculateTaxesAmount(newSubtotal, taxValue)).build());
     }
